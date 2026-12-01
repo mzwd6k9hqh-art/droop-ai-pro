@@ -25,6 +25,8 @@ import Earnings from "@/pages/Earnings";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 import PaymentCanceled from "@/pages/PaymentCanceled";
 import PublishedStore from "@/pages/PublishedStore";
+import AccountAuth from "@/pages/AccountAuth";
+import { RequireAccount } from "@/components/RequireAccount";
 
 const queryClient = new QueryClient();
 
@@ -43,16 +45,16 @@ const App = () => (
                 <Route path="/landing" element={<Landing />} />
                 <Route path="/onboarding" element={<Onboarding />} />
                 <Route path="/store-analysis" element={<StoreAnalysis />} />
-                <Route path="/ai" element={<AIChat />} />
+                <Route path="/ai" element={<RequireAccount><AIChat /></RequireAccount>} />
                 <Route path="/upgrade" element={<Upgrade />} />
-                <Route path="/voice-call" element={<VoiceCall />} />
+                <Route path="/voice-call" element={<RequireAccount><VoiceCall /></RequireAccount>} />
                 <Route path="/payment-success" element={<PaymentSuccess />} />
                 <Route path="/payment-canceled" element={<PaymentCanceled />} />
                 <Route path="/store/:storeId" element={<PublishedStore />} />
-                {/* Legacy auth routes redirect to onboarding */}
-                <Route path="/login" element={<Navigate to="/onboarding" replace />} />
-                <Route path="/register" element={<Navigate to="/onboarding" replace />} />
-                <Route element={<AppLayout />}>
+                <Route path="/signup" element={<AccountAuth mode="signup" />} />
+                <Route path="/login" element={<AccountAuth mode="login" />} />
+                <Route path="/register" element={<Navigate to="/signup" replace />} />
+                <Route element={<RequireAccount><AppLayout /></RequireAccount>}>
                   <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/analytics" element={<Analytics />} />
                   <Route path="/customers" element={<CustomerChat />} />
