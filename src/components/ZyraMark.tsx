@@ -1,8 +1,6 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
-import lightLogo from '@/assets/zyra-logo-light.png.asset.json';
-import darkLogo from '@/assets/zyra-logo-dark.png.asset.json';
-import { useTheme } from '@/contexts/ThemeContext';
+import logo from '@/assets/zyra-logo.png';
 
 interface ZyraMarkProps {
   className?: string;
@@ -11,16 +9,11 @@ interface ZyraMarkProps {
 }
 
 export function ZyraMark({ className, tile = false }: ZyraMarkProps) {
-  const { theme } = useTheme();
   const img = (
     <img
-      src={theme === 'dark' ? darkLogo.url : lightLogo.url}
-      onError={event => {
-        const fallback = theme === 'dark' ? '/favicon-dark.png' : '/favicon.png';
-        if (!event.currentTarget.src.endsWith(fallback)) event.currentTarget.src = fallback;
-      }}
+      src={logo}
       alt="ZYRA logo"
-      className={cn('h-full w-full object-contain rounded-[inherit]', !tile && className)}
+      className={cn('h-full w-full object-contain dark:brightness-125 dark:saturate-[1.1]', !tile && className)}
       loading="eager"
     />
   );
@@ -28,7 +21,7 @@ export function ZyraMark({ className, tile = false }: ZyraMarkProps) {
   if (!tile) return img;
 
   return (
-    <div className={cn('flex items-center justify-center overflow-hidden rounded-xl bg-card shadow-sm', className)}>
+    <div className={cn('flex items-center justify-center overflow-hidden rounded-xl bg-primary/10 p-[18%] ring-1 ring-primary/15 dark:bg-primary/15 dark:ring-primary/25', className)}>
       {img}
     </div>
   );
