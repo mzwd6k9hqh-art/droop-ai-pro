@@ -377,8 +377,8 @@ Welcome them and present a store design concept with layout, categories, colors,
         showPreview && 'lg:mr-[420px]'
       )}>
         {/* Top Bar */}
-        <div className="flex items-center justify-between h-16 shrink-0 px-4 md:px-6 border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-3 h-16 shrink-0 px-4 border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+          <div className="flex min-w-0 items-center gap-2.5">
             <Button
               variant="ghost"
               size="icon"
@@ -388,14 +388,14 @@ Welcome them and present a store design concept with layout, categories, colors,
             >
               <Menu className="h-4 w-4" />
             </Button>
-            <ZyraMark className="h-8 w-8" tile />
-            <div>
-              <h1 className="text-sm font-bold tracking-tight text-foreground leading-none">ZYRA</h1>
-              <p className="text-[11px] text-muted-foreground">Your smart assistant</p>
+            <ZyraMark className="h-9 w-9" />
+            <div className="min-w-0 hidden min-[400px]:block">
+              <h1 className="whitespace-nowrap text-sm font-bold tracking-tight text-foreground leading-tight">ZYRA</h1>
+              <p className="whitespace-nowrap truncate text-[11px] leading-tight text-muted-foreground">Your smart assistant</p>
             </div>
           </div>
-          <ModelSelector />
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
+            <ModelSelector />
             {/* Message counter */}
             {user && !isUnlimitedPlan() && (
               <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted text-xs">

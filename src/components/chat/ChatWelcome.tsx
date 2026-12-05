@@ -19,8 +19,8 @@ const suggestions = [
 
 export function ChatWelcome({ onSuggestionClick }: ChatWelcomeProps) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-full px-4 py-6 sm:py-10">
-      <ZyraMark className="h-12 w-12 sm:h-16 sm:w-16 mb-4 sm:mb-6" tile />
+    <div className="flex flex-col items-center justify-center min-h-full px-4 pt-6 pb-10 sm:pt-10 sm:pb-12">
+      <ZyraMark className="h-[72px] w-[72px] mb-4 sm:mb-6" />
       <p className="text-xs font-bold text-primary mb-3">ZYRA</p>
       <h1 className="text-2xl sm:text-3xl font-semibold text-foreground mb-3 text-center">What’s on your mind?</h1>
       <p className="text-muted-foreground text-sm mb-5 sm:mb-8 max-w-md text-center">Let’s make your next idea happen.</p>

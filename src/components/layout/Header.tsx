@@ -63,7 +63,7 @@ export function Header() {
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2.5 group">
             <div className="relative">
-              <ZyraMark className="h-9 w-9 transition-transform group-hover:scale-105" tile />
+              <ZyraMark className="h-9 w-9" />
               <Sparkles className="absolute -top-1 -right-1 h-3 w-3 text-primary-foreground/80" />
             </div>
             <div className="flex flex-col">
