@@ -17,4 +17,5 @@
 - [x] Diagnose chat 402 using logs and credit balance; preserve safe upstream failures and clear loading with a visible error alert.
 - [x] Implement one-time $1 publishing with server-verified Stripe payment, private checkout-bound drafts, public storefront snapshots, and publishing success/cancel screens.
 - [ ] Verify live paid publishing end to end — existing Stripe integration uses a test key; live payment configuration is required.
-- [ ] Shorten voice replies and verify speech starts before response completion, including ordered fallback playback.
+- [x] Shorten voice replies and verify speech starts before response completion, including ordered fallback playback and Stop cleanup; 12 automated tests pass and voice-chat is deployed.
+- [ ] Verify audible voice speed in a real signed-in call — test-account session access was declined; actual device audio and latency remain unverified.
