@@ -29,6 +29,7 @@ import { loadIntegrations, addReminder, triggerIntegration } from '@/lib/integra
 import { addMemory, memoryForPrompt } from '@/lib/memory';
 import { selectedAssistantLanguage, translateUiText } from '@/lib/uiLanguage';
 import { aiErrorMessage } from '@/lib/aiError';
+import { playSoundEffect } from '@/lib/soundEffects';
 
 const STORE_CONTEXT_KEY = 'droop_store_context';
 const STORE_CONFIG_KEY = 'droop_store_config';
@@ -251,6 +252,7 @@ Welcome them and present a store design concept with layout, categories, colors,
     }));
 
     addMessage(convId, { role: 'user', content: userContent || '📎 Attachments', attachments: messageAttachments });
+    playSoundEffect('send');
     setInput('');
     setAttachments([]);
     setIsTyping(true);
@@ -344,8 +346,10 @@ Welcome them and present a store design concept with layout, categories, colors,
         designVariants: data.designVariants,
         source: data.source,
       });
+      playSoundEffect('receive');
     } catch (err: unknown) {
       setRequestError(await aiErrorMessage(err));
+      playSoundEffect('error');
     } finally {
       setIsTyping(false);
     }

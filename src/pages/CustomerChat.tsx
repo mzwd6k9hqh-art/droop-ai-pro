@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { playSoundEffect } from '@/lib/soundEffects';
 
 interface Chat {
   id: string;
@@ -110,6 +111,7 @@ export default function CustomerChat() {
         event: 'INSERT', schema: 'public', table: 'customer_messages', filter: `chat_id=eq.${activeId}`,
       }, (payload) => {
         setMessages(prev => [...prev, payload.new as Message]);
+        if ((payload.new as Message).sender === 'customer') playSoundEffect('receive');
       })
       .subscribe();
     return () => { supabase.removeChannel(ch); };
@@ -151,9 +153,11 @@ export default function CustomerChat() {
     });
     if (error) { toast.error(error.message); return; }
     await supabase.from('customer_chats').update({
+      // The message has been accepted before its send sound is played below.
       last_message: content,
       last_message_at: new Date().toISOString(),
     }).eq('id', activeId);
+    if (sender === 'seller') playSoundEffect('send');
   };
 
   if (!authReady) {

@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Check, Loader2, AlertTriangle, ArrowRight } from 'lucide-react';
 import { verifyPayment } from '@/lib/payments';
 import { useAuth, PlanType } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { playSoundEffect, verifiedPaymentSound } from '@/lib/soundEffects';
 
 export default function PaymentSuccess() {
   const [params] = useSearchParams();
@@ -15,6 +16,7 @@ export default function PaymentSuccess() {
   const [detail, setDetail] = useState<string>('');
   const [storeUrl, setStoreUrl] = useState<string | null>(null);
   const [failure, setFailure] = useState('');
+  const soundedSession = useRef<string | null>(null);
 
   useEffect(() => {
     const sessionId = params.get('session_id');
@@ -45,12 +47,19 @@ export default function PaymentSuccess() {
           setStoreUrl(url);
         }
         setState('paid');
+        const sound = verifiedPaymentSound(res);
+        if (sound && soundedSession.current !== sessionId) {
+          soundedSession.current = sessionId;
+          playSoundEffect(sound);
+        }
       })
       .catch((error: Error) => { if (active) { setFailure(error.message); setState('failed'); } });
     return () => {
       active = false;
     };
   }, [params, updatePlan]);
+
+  useEffect(() => { if (state === 'failed') playSoundEffect('error'); }, [state]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">

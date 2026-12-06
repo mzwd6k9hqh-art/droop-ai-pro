@@ -561,8 +561,8 @@ export default function Settings() {
           <Row title="Reminders and tasks" description="Alerts for reminders ZYRA sets for you">
             <Switch checked={prefs.notifyReminders} onCheckedChange={(c) => update('notifyReminders', c)} />
           </Row>
-          <Row title="Sound" description="Play a sound on new replies">
-            <Switch checked={prefs.notifySound} onCheckedChange={(c) => update('notifySound', c)} />
+          <Row title="Sound effects" description="Soft sounds for actions and notifications">
+            <Switch aria-label="Sound effects" checked={prefs.notifySound} onCheckedChange={(c) => update('notifySound', c)} />
           </Row>
           <Row title="Email summaries">
             <Switch checked={prefs.notifyEmail} onCheckedChange={(c) => update('notifyEmail', c)} />

@@ -19,3 +19,4 @@
 - [ ] Verify live paid publishing end to end — existing Stripe integration uses a test key; live payment configuration is required.
 - [x] Shorten voice replies and verify speech starts before response completion, including ordered fallback playback and Stop cleanup; 12 automated tests pass and voice-chat is deployed.
 - [ ] Verify audible voice speed in a real signed-in call — test-account session access was declined; actual device audio and latency remain unverified.
+- [ ] Add soft action sounds, a persistent Settings toggle, and verify sound-off and success/error behavior.

@@ -14,6 +14,7 @@ import { readVoiceStream } from '@/lib/voiceStream';
 import { createVoiceSpeechChunks } from '@/lib/voiceSpeechChunks';
 import { ZyraMark } from '@/components/ZyraMark';
 import { selectedAssistantLanguage } from '@/lib/uiLanguage';
+import { playSoundEffect } from '@/lib/soundEffects';
 
 type CallStatus = 'idle' | 'connecting' | 'listening' | 'processing' | 'speaking' | 'ended';
 interface VoiceTurn { id: string; role: 'user' | 'assistant'; content: string; }
@@ -249,12 +250,14 @@ export default function VoiceCall() {
       stream.getTracks().forEach(track => track.stop());
     }
     catch { toast.error('Microphone permission is required for a voice call.'); return; }
+    playSoundEffect('callStart');
     setStatus('connecting');
     setTurns([]);
     startListening();
   };
 
   const endCall = () => {
+    playSoundEffect('callEnd');
     statusRef.current = 'ended';
     requestRef.current?.abort();
     setStatus('ended');

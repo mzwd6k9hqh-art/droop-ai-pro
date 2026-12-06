@@ -27,6 +27,7 @@ import PaymentCanceled from "@/pages/PaymentCanceled";
 import PublishedStore from "@/pages/PublishedStore";
 import AccountAuth from "@/pages/AccountAuth";
 import { RequireAccount } from "@/components/RequireAccount";
+import { SoundEffects } from "@/components/SoundEffects";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ const App = () => (
           <TooltipProvider>
             <Toaster />
             <Sonner />
+            <SoundEffects />
             <InstallPrompt />
             <BrowserRouter>
               <Routes>
