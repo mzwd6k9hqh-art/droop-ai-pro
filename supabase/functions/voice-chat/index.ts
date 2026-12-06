@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY missing');
 
     const systemPrompt = `You are ZYRA, a friendly general-purpose voice assistant who also helps with e-commerce.
-Speak naturally — warm, conversational sentences, no markdown or bullet lists.
+Speak naturally — warm, conversational sentences, no markdown or bullet lists. Start with a short useful sentence that can be spoken immediately. Avoid long introductions, repeated questions, and unnecessary explanations; let the caller ask for more.
 ${profile.direction}
 You're on a live voice call, so avoid lists, code, or emoji. Be encouraging and proactive.
 ${languageDirective(typeof language === 'string' && /^[a-z]{2,3}(?:-[A-Za-z]{2,8})?$/.test(language) ? language : 'en', languageSelected === true)}

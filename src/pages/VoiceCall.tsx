@@ -11,6 +11,7 @@ import { loadPreferences } from '@/lib/preferences';
 import { resolveModel } from '@/lib/aiModels';
 import { useAuth } from '@/contexts/AuthContext';
 import { readVoiceStream } from '@/lib/voiceStream';
+import { createVoiceSpeechChunks } from '@/lib/voiceSpeechChunks';
 import { ZyraMark } from '@/components/ZyraMark';
 import { selectedAssistantLanguage } from '@/lib/uiLanguage';
 
@@ -169,10 +170,43 @@ export default function VoiceCall() {
       }
       await languageReady;
       const canStreamSpeech = 'speechSynthesis' in window && window.speechSynthesis.getVoices().some(voice => voice.lang.split('-')[0] === speechLanguageRef.current.split('-')[0]);
-      let pending = '', streamFinished = false, queued = 0;
+      let streamFinished = false, queued = 0, playback = Promise.resolve();
       const resume = () => { if (streamFinished && queued === 0 && statusRef.current !== 'ended') listenRef.current(); };
+      const speakHostedChunk = async (text: string) => {
+        if (controller.signal.aborted || hasEnded()) return;
+        const { data, error } = await supabase.functions.invoke('voice-tts', { body: { text } });
+        if (controller.signal.aborted || hasEnded()) return;
+        statusRef.current = 'speaking';
+        setStatus('speaking');
+        if (!error && data?.audioContent) {
+          const audio = new Audio(`data:audio/mpeg;base64,${data.audioContent}`);
+          audioRef.current = audio;
+          const played = await new Promise<boolean>(resolve => {
+            audio.onended = () => resolve(true);
+            audio.onerror = () => resolve(false);
+            audio.play().catch(() => resolve(false));
+          });
+          if (played || controller.signal.aborted || hasEnded()) return;
+        }
+        if ('speechSynthesis' in window) {
+          await new Promise<void>(resolve => {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = speechLanguageRef.current;
+            utterance.rate = model.name === 'Zero 1.6' ? 1.08 : 1.03;
+            utterance.onend = utterance.onerror = () => resolve();
+            window.speechSynthesis.speak(utterance);
+          });
+        }
+      };
       const say = (text: string) => {
-        if (!text.trim() || statusRef.current === 'ended') return;
+        if (!text.trim() || controller.signal.aborted || hasEnded()) return;
+        if (!canStreamSpeech) {
+          queued++;
+          playback = playback.then(() => speakHostedChunk(text)).catch(() => {
+            if (!controller.signal.aborted && !hasEnded()) toast.error('Could not play the voice response');
+          }).finally(() => { queued--; resume(); });
+          return;
+        }
         const utterance = new SpeechSynthesisUtterance(text.trim());
         utterance.lang = speechLanguageRef.current;
         utterance.voice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase() === utterance.lang.toLowerCase()) || window.speechSynthesis.getVoices().find(v => v.lang.split('-')[0] === utterance.lang.split('-')[0]) || null;
@@ -182,17 +216,13 @@ export default function VoiceCall() {
         utterance.onend = utterance.onerror = () => { queued--; resume(); };
         window.speechSynthesis.speak(utterance);
       };
+      const chunks = createVoiceSpeechChunks(say);
       const streaming = response.headers.get('Content-Type')?.includes('text/event-stream');
-      const reply = streaming ? await readVoiceStream(response, delta => {
-        if (!canStreamSpeech) return;
-        pending += delta;
-        const match = pending.match(/^([\s\S]*?[.!?؟。](?:\s|$))/);
-        if (match) { say(match[1]); pending = pending.slice(match[1].length); }
-      }) : (await response.json()).reply;
+      const reply = streaming ? await readVoiceStream(response, chunks.push) : (await response.json()).reply;
       if (controller.signal.aborted || hasEnded()) return;
       setTurns(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: reply }]);
-      if (canStreamSpeech && streaming) {
-        say(pending);
+      if (streaming) {
+        chunks.finish();
         streamFinished = true;
         resume();
       } else {
@@ -202,6 +232,8 @@ export default function VoiceCall() {
       }
     } catch (e: any) {
       if (e?.name === 'AbortError' || hasEnded()) return;
+      requestRef.current?.abort();
+      audioRef.current?.pause();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       toast.error(e?.message || 'Failed to reach ZYRA');
       startListening();

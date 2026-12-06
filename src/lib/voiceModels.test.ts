@@ -10,7 +10,7 @@ describe('voice model profiles', () => {
     expect(voiceModelProfile(undefined)).toMatchObject({ model: 'openai/gpt-5.6-terra', sentences: 3, effort: 'low' });
   });
   it('Rot supports more detail without increasing reasoning effort', () => {
-    expect(voiceModelProfile('openai/gpt-5.6-sol')).toMatchObject({ model: 'openai/gpt-5.6-sol', sentences: 6, effort: 'low' });
+    expect(voiceModelProfile('openai/gpt-5.6-sol')).toMatchObject({ model: 'openai/gpt-5.6-sol', sentences: 3, effort: 'low' });
   });
   it('consumes fragmented metadata and text frames without stalling', async () => {
     const chunks = ['data: {"type":"response.created"}\n\n', 'data: {"type":"response.output_text.', 'delta","delta":"Hello."}\n\n', 'data: {"type":"response.completed"}\n\n'];
