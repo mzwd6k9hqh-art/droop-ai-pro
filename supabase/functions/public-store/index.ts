@@ -6,7 +6,7 @@ Deno.serve(async req => {
   try {
     const { storeId } = await req.json();
     if (typeof storeId !== 'string' || !/^[0-9a-f-]{36}$/.test(storeId)) return new Response(JSON.stringify({ error: 'Invalid store' }), { status: 400, headers });
-    const db = createClient(Deno.env.get('SUPABASE_URL') || '', Deno.env.get('SUPABASE_ANON_KEY') || '');
+    const db = createClient(Deno.env.get('SUPABASE_URL') || '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '');
     const { data, error } = await db.from('published_storefronts').select('html,store_name').eq('id', storeId).maybeSingle();
     if (error || !data) return new Response(JSON.stringify({ error: 'Store unavailable' }), { status: 404, headers });
     return new Response(JSON.stringify(data), { headers });
