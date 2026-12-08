@@ -10,8 +10,14 @@ import { AboutPage } from '@/components/store/pages/AboutPage';
 import { ContactPage } from '@/components/store/pages/ContactPage';
 import { OffersPage } from '@/components/store/pages/OffersPage';
 import { getStoreName } from '@/lib/storeName';
+import { generateTemplateStoreHTML } from '@/lib/templateStoreHTML';
+import type { DesignLayout, DesignSection, DesignStyle } from '../../supabase/functions/_shared/designCatalog';
 
 export interface StoreConfig {
+  designStyle?: DesignStyle;
+  heroLayout?: DesignLayout;
+  sections?: DesignSection[];
+  palette?: { primary?: string; accent?: string; background?: string; foreground?: string };
   storeName?: string;
   description?: string;
   storeType?: string;
@@ -141,6 +147,10 @@ export default function StorePreview({ storeContext, storeConfig }: StorePreview
     setCurrentPage(page);
     setPageData(data || null);
   };
+
+  if (storeConfig?.designStyle) {
+    return <iframe title={`${storeConfig.storeName || 'Store'} preview`} sandbox="allow-popups" srcDoc={generateTemplateStoreHTML(storeConfig)} className="h-full min-h-[600px] w-full border-0" />;
+  }
 
   if (!storeContext) {
     return (

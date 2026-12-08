@@ -1,4 +1,5 @@
 import { StoreConfig } from '@/components/StorePreview';
+import { DESIGN_STYLES, DESIGN_LAYOUTS, DESIGN_SECTIONS } from '../../supabase/functions/_shared/designCatalog';
 
 export function applyModification(current: StoreConfig, functionCall: any): StoreConfig {
   const { action, target, details } = functionCall;
@@ -39,6 +40,12 @@ export function applyModification(current: StoreConfig, functionCall: any): Stor
     }
     case 'change_color':
     case 'update_color': {
+      const palette = { ...updated.palette };
+      for (const key of ['primary', 'accent', 'background', 'foreground'] as const) {
+        const value = details?.palette?.[key] || details?.[key] || (key === 'background' ? details?.bg : undefined);
+        if (typeof value === 'string' && /^#[\da-f]{6}$/i.test(value)) palette[key] = value;
+      }
+      if (Object.keys(palette).length) updated.palette = palette;
       if (details?.primary) updated.primaryColor = details.primary;
       if (details?.accent) updated.accentColor = details.accent;
       if (details?.background || details?.bg) updated.bgColor = details.background || details.bg;
@@ -47,6 +54,25 @@ export function applyModification(current: StoreConfig, functionCall: any): Stor
     case 'update_layout': {
       if (details?.layout) updated.layout = details.layout;
       if (details?.productColumns) updated.productColumns = details.productColumns;
+      if (DESIGN_LAYOUTS.includes(details?.heroLayout)) updated.heroLayout = details.heroLayout;
+      if (Array.isArray(details?.sections)) updated.sections = details.sections.filter((s: any) => DESIGN_SECTIONS.includes(s));
+      break;
+    }
+    case 'update_sections': {
+      if (Array.isArray(details?.sections)) updated.sections = details.sections.filter((s: any, index: number, list: any[]) => DESIGN_SECTIONS.includes(s) && list.indexOf(s) === index);
+      break;
+    }
+    case 'update_design': {
+      if (DESIGN_STYLES.includes(details?.designStyle)) updated.designStyle = details.designStyle;
+      if (DESIGN_LAYOUTS.includes(details?.heroLayout)) updated.heroLayout = details.heroLayout;
+      if (Array.isArray(details?.sections)) updated.sections = details.sections.filter((s: any) => DESIGN_SECTIONS.includes(s));
+      if (details?.palette) {
+        const palette = { ...updated.palette };
+        for (const key of ['primary', 'accent', 'background', 'foreground'] as const) {
+          if (typeof details.palette[key] === 'string' && /^#[\da-f]{6}$/i.test(details.palette[key])) palette[key] = details.palette[key];
+        }
+        updated.palette = palette;
+      }
       break;
     }
     case 'update_description': {

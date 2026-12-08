@@ -30,6 +30,7 @@ import { addMemory, memoryForPrompt } from '@/lib/memory';
 import { selectedAssistantLanguage, translateUiText } from '@/lib/uiLanguage';
 import { aiErrorMessage } from '@/lib/aiError';
 import { playSoundEffect } from '@/lib/soundEffects';
+import { TemplateGallery } from '@/components/chat/TemplateGallery';
 
 const STORE_CONTEXT_KEY = 'droop_store_context';
 const STORE_CONFIG_KEY = 'droop_store_config';
@@ -69,6 +70,7 @@ export default function AIChat() {
     })()
   );
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [showTemplates, setShowTemplates] = useState(false);
 
   const messages = activeConversation?.messages || [];
 
@@ -98,6 +100,12 @@ export default function AIChat() {
       primaryColor: variant.primaryColor,
       accentColor: variant.accentColor,
       bgColor: variant.bgColor,
+      designStyle: variant.designStyle || 'minimal',
+      heroLayout: variant.heroLayout,
+      palette: variant.palette || prev.palette,
+      fontFamily: variant.fontFamily,
+      sections: variant.sections,
+      heroImage: variant.heroImage || prev.heroImage,
       heroText: variant.heroText,
       heroSubtext: variant.heroSubtext,
       heroButtonText: variant.heroButtonText,
@@ -223,8 +231,9 @@ Welcome them and present a store design concept with layout, categories, colors,
     });
   };
 
-  const handleSubmit = async () => {
-    if ((!input.trim() && attachments.length === 0) || isTyping) return;
+  const handleSubmit = async (messageOverride?: string) => {
+    const requestText = typeof messageOverride === 'string' ? messageOverride : input;
+    if ((!requestText.trim() && attachments.length === 0) || isTyping) return;
 
     // Check message limit
     if (user && !incrementAiMessages()) {
@@ -242,7 +251,7 @@ Welcome them and present a store design concept with layout, categories, colors,
       convId = createConversation();
     }
 
-    const userContent = input.trim();
+    const userContent = requestText.trim();
     const currentAttachments = [...attachments];
     
     // Save attachment previews for message display
@@ -297,6 +306,7 @@ Welcome them and present a store design concept with layout, categories, colors,
         body: {
           messages: allMessages,
           storeUrl: storeContext?.storeUrl || '',
+          currentDesign: storeConfig,
           language: lang,
           languageSelected: selectedAssistantLanguage(),
           preferences: loadPreferences(),
@@ -441,6 +451,12 @@ Welcome them and present a store design concept with layout, categories, colors,
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem onClick={() => setShowTemplates(true)} className="cursor-pointer">
+                  <Sparkles className="mr-2 h-4 w-4 text-primary" /> Design library
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setInput('Customize my current design: ')} className="cursor-pointer">
+                  <MessageSquare className="mr-2 h-4 w-4" /> Customize in chat
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowExport(true)} className="cursor-pointer">
                   <Rocket className="h-4 w-4 mr-2 text-primary" />
                   <span className="font-medium">Publish Store</span>
@@ -500,8 +516,7 @@ Welcome them and present a store design concept with layout, categories, colors,
                   source={msg.source}
                   onApplyVariant={activeId ? handleApplyVariant(activeId, msg.id) : undefined}
                   onRegenerateVariants={() => {
-                    setInput('اقترح 3 تصاميم جديدة ومختلفة كلياً عن السابقة بألوان وأسلوب مختلف');
-                    setTimeout(() => handleSubmit(), 50);
+                    void handleSubmit('Show three new design options with different layouts and styles from the previous suggestions. Preserve my brand name, explicit colors and real products.');
                   }}
                   onCustomizeStore={() => setShowEditor(true)}
                 />
@@ -594,6 +609,7 @@ Welcome them and present a store design concept with layout, categories, colors,
       )}
 
       {/* Manual Store Editor */}
+      <TemplateGallery open={showTemplates} onOpenChange={setShowTemplates} config={storeConfig} onApply={config => { setStoreConfig(config); setShowPreview(true); toast.success('Design applied'); }} />
       <StoreEditorPanel
         open={showEditor}
         onOpenChange={setShowEditor}

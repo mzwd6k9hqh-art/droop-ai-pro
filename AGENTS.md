@@ -1,4 +1,5 @@
 Use shared semantic theme tokens and Button variants for app chrome, while keeping generated storefront palettes independent so category-specific store designs stay intact.
+Use the shared design catalog and self-contained template document for modern design previews, applied stores, and exports; this keeps style, palette, section order, and typography consistent without changing legacy stores.
 Keep optional UI sound effects in the shared Web Audio service, gated by the persisted sound preference; app-wide taps/notifications and explicit verified outcomes use it so audio failures never block actions.
 Render app identity through the theme-aware ZyraMark component and synchronize the favicon in ThemeProvider so every placement follows the same active theme.
 Compose chat with the installed AI Elements primitives; use a ref-forwarding Button directly as the dropdown trigger so the action menu anchors correctly.

@@ -1,5 +1,6 @@
 import { StoreConfig } from '@/components/StorePreview';
 import { getStoreName } from './storeName';
+import { generateTemplateStoreHTML } from './templateStoreHTML';
 
 const escapeHtml = (s: string = '') =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -7,6 +8,7 @@ const escapeHtml = (s: string = '') =>
 const isImg = (v?: string) => !!v && (v.startsWith('http') || v.startsWith('data:image') || v.startsWith('/'));
 
 export function generateStoreHTML(config: StoreConfig): string {
+  if (config.designStyle) return generateTemplateStoreHTML(config);
   const storeName = escapeHtml(config.storeName || getStoreName());
   const description = escapeHtml(config.description || 'متجر إلكتروني عصري');
   const heroText = escapeHtml(config.heroText || `مرحباً بكم في ${storeName}`);
@@ -23,7 +25,7 @@ export function generateStoreHTML(config: StoreConfig): string {
 
   const productCards = products.map(p => {
     const img = isImg(p.image)
-      ? `<img src="${escapeHtml(p.image!)}" alt="${escapeHtml(p.name)}" loading="lazy"/>`
+      ? `<img src="${escapeHtml(p.image || '')}" alt="${escapeHtml(p.name)}" loading="lazy"/>`
       : `<div class="emoji">${escapeHtml(p.image || '🛍️')}</div>`;
     const badge = p.badge ? `<span class="badge">${escapeHtml(p.badge)}</span>` : '';
     const discount = p.discount ? `<span class="discount">-${p.discount}%</span>` : '';
