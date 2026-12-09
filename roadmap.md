@@ -20,5 +20,5 @@
 - [x] Shorten voice replies and verify speech starts before response completion, including ordered fallback playback and Stop cleanup; 12 automated tests pass and voice-chat is deployed.
 - [ ] Verify audible voice speed in a real signed-in call — test-account session access was declined; actual device audio and latency remain unverified.
 - [x] Add soft action sounds and a persistent Settings toggle; 9 tests verify sound-off, distinct short soft patterns and verified payment/publish sounds. Audible quality in a real browser remains unverified.
-- [ ] Add distinct industry templates, multi-option live previews, and shared design customization through chat.
-- [ ] Verify template selection, customization, and export consistency.
+- [x] Add 42 distinct industry/style templates, live desktop+phone previews before applying, and chat customization of colors, fonts, sections and layout; 9 tests and a signed-in browser check pass.
+- [ ] Verify AI-generated design options and chat customization live — blocked while Lovable AI credits are 0.

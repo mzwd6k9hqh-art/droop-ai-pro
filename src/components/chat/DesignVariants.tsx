@@ -28,7 +28,7 @@ export function DesignVariants({ variants, appliedIndex, onApply, onRegenerate, 
   return <div className="mt-4 space-y-3">
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {variants.map((variant, index) => <article key={`${variant.name}-${index}`} className={cn('min-w-0 overflow-hidden rounded-lg border bg-card', appliedIndex === index ? 'border-primary ring-1 ring-primary/20' : 'border-border')}>
-        <iframe title={`${variant.name} preview`} srcDoc={generateTemplateStoreHTML(variant)} sandbox="" loading="lazy" tabIndex={-1} className="pointer-events-none h-56 w-full border-0" />
+        <div className="h-56 overflow-hidden bg-muted"><iframe title={`${variant.name} preview`} srcDoc={generateTemplateStoreHTML(variant)} sandbox="" loading="lazy" tabIndex={-1} className="pointer-events-none h-[800px] w-[1280px] origin-top-left scale-[0.28] border-0" /></div>
         <div className="space-y-3 border-t border-border p-4">
           <h4 className="flex items-center gap-2 text-sm font-semibold"><Palette className="size-4 shrink-0 text-primary" /><span className="min-w-0 truncate">{variant.name}</span></h4>
           <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{variant.description}</p>

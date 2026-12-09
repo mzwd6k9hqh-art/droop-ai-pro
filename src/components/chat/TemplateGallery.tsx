@@ -34,9 +34,9 @@ export function TemplateGallery({ open, onOpenChange, config, onApply }: { open:
           </div>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {options.map(template => <article key={template.id} className="min-w-0 overflow-hidden rounded-lg border border-border bg-card">
-              <iframe title={`${template.name} thumbnail`} srcDoc={generateTemplateStoreHTML(personalizeTemplate(template, config))} sandbox="" loading="lazy" tabIndex={-1} className="pointer-events-none h-56 w-full border-0" />
+              <div className="h-56 overflow-hidden bg-muted"><iframe title={`${template.name} thumbnail`} srcDoc={generateTemplateStoreHTML(personalizeTemplate(template, config))} sandbox="" loading="lazy" tabIndex={-1} className="pointer-events-none h-[800px] w-[1280px] origin-top-left scale-[0.28] border-0" /></div>
               <div className="space-y-3 border-t border-border p-4">
-                <div className="flex items-center justify-between gap-2"><h3 className="min-w-0 truncate text-sm font-semibold">{template.config.storeName}</h3><span className="text-xs capitalize text-muted-foreground">{translateUiText(template.style.charAt(0).toUpperCase() + template.style.slice(1))}</span></div>
+                <div className="flex items-center justify-between gap-2"><h3 className="min-w-0 truncate text-sm font-semibold">{translateUiText(template.style.charAt(0).toUpperCase() + template.style.slice(1))} {translateUiText(template.industry)}</h3><span className="text-xs capitalize text-muted-foreground">{template.config.heroLayout}</span></div>
                 <Button variant="outline" className="w-full" size="sm" onClick={() => setSelected(template)}><Eye className="size-4" /> Preview design</Button>
               </div>
             </article>)}

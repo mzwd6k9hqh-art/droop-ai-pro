@@ -609,7 +609,7 @@ Welcome them and present a store design concept with layout, categories, colors,
       )}
 
       {/* Manual Store Editor */}
-      <TemplateGallery open={showTemplates} onOpenChange={setShowTemplates} config={storeConfig} onApply={config => { setStoreConfig(config); setShowPreview(true); toast.success('Design applied'); }} />
+      <TemplateGallery open={showTemplates} onOpenChange={setShowTemplates} config={{ ...storeConfig, storeName: storeConfig.storeName || storeContext?.storeName, storeType: storeConfig.storeType || storeContext?.storeType, description: storeConfig.description || storeContext?.description }} onApply={config => { setStoreConfig(config); setShowPreview(true); toast.success('Design applied'); }} />
       <StoreEditorPanel
         open={showEditor}
         onOpenChange={setShowEditor}
